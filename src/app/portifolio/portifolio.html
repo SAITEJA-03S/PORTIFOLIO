@@ -1,0 +1,388 @@
+<nav>
+  <a href="#hero" class="nav-brand">
+    <div class="nav-mono">SP</div>
+    <div>
+      <span class="nav-name">Saiteja Polu</span>
+      <span class="nav-sub">Full Stack Developer</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li
+      *ngFor="let link of ['skills', 'projects', 'experience', 'education', 'websites', 'contact']"
+    >
+      <a [href]="'#' + link" [class.active]="activeSection === link">
+        {{ link | titlecase }}
+      </a>
+    </li>
+  </ul>
+
+  <a href="mailto:saitejapolu99@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<section id="hero">
+  <!-- Left column -->
+  <div class="reveal">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Portfolio 2025</span>
+    </div>
+
+    <h1 class="hero-name">Saiteja<br /><em>Polu</em></h1>
+
+    <div class="hero-role-row">
+      <span class="hero-role">Full Stack Developer</span>
+      <span class="role-dot"></span>
+      <span class="hero-loc">📍 Karimnagar, Telangana</span>
+    </div>
+
+    <p class="hero-bio">
+      A results-driven developer with hands-on experience building AI-powered systems, responsive
+      web applications, and scalable full-stack solutions. Passionate about clean code, impactful
+      products, and continuous growth.
+    </p>
+
+    <div class="hero-btns">
+      <a href="mailto:saitejapolu99@gmail.com" class="btn-gold">✉ Get In Touch</a>
+      <a href="https://www.linkedin.com/in/saiteja-polu" target="_blank" class="btn-ghost"
+        >⬡ LinkedIn</a
+      >
+      <a href="https://github.com/saitejapolu" target="_blank" class="btn-ghost">⌥ GitHub</a>
+    </div>
+
+    <div class="hero-stats">
+      <div *ngFor="let s of stats">
+        <div class="hs-num">
+          {{ s.value }}<sup>{{ s.suffix }}</sup>
+        </div>
+        <div class="hs-label">{{ s.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right card -->
+  <div class="hero-card-col reveal" style="transition-delay: 0.15s">
+    <div class="hero-card">
+      <div class="hc-label">Current Stack</div>
+
+      <div class="hc-items">
+        <div class="hc-item" *ngFor="let item of stackItems">
+          <div class="hc-icon">{{ item.icon }}</div>
+          <div>
+            <div class="hc-ttl">{{ item.title }}</div>
+            <div class="hc-sub">{{ item.sub }}</div>
+          </div>
+          <div class="hc-dot" [ngClass]="item.dotClass"></div>
+        </div>
+      </div>
+
+      <hr class="hc-divider" />
+
+      <div class="hc-contacts">
+        <div class="hc-ci" *ngFor="let c of heroContacts">
+          <span>{{ c.icon }}</span>
+          <span>{{ c.text }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="sec" id="skills">
+  <div class="sec-hd reveal">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-txt">Expertise</span>
+    </div>
+    <h2 class="sec-title">Technical Skills</h2>
+  </div>
+
+  <div class="skills-wrap reveal">
+    <!-- Sidebar nav -->
+    <div class="skills-aside">
+      <div class="aside-label">Categories</div>
+      <div class="snav">
+        <button
+          class="snav-btn"
+          *ngFor="let tab of skillTabs"
+          [class.active]="activePanel === tab.id"
+          (click)="setPanel(tab.id)"
+        >
+          <span class="snav-ico">{{ tab.icon }}</span>
+          <span class="snav-lbl">{{ tab.label }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="skills-body">
+      <div
+        class="skill-panel"
+        *ngFor="let tab of skillTabs"
+        [class.active]="activePanel === tab.id"
+      >
+        <div class="sp-title">{{ tab.label }}</div>
+        <div class="chips">
+          <span class="chip" *ngFor="let chip of tab.chips">
+            <span class="chip-dot"></span>{{ chip }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="sec" id="projects">
+  <div class="sec-hd reveal">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-txt">Featured Work</span>
+    </div>
+    <h2 class="sec-title">Projects</h2>
+  </div>
+
+  <div class="proj-grid">
+    <div
+      class="proj-card reveal"
+      *ngFor="let p of projects; let i = index"
+      [style.transition-delay]="getRevealDelay(i, 0.1)"
+    >
+      <div class="proj-top">
+        <div class="proj-ico">{{ p.icon }}</div>
+        <span class="proj-badge">{{ p.badge }}</span>
+      </div>
+
+      <div class="proj-title">{{ p.title }}</div>
+      <p class="proj-desc">{{ p.desc }}</p>
+
+      <div class="proj-pts">
+        <div class="pt" *ngFor="let pt of p.points">{{ pt }}</div>
+      </div>
+
+      <div class="proj-tech">
+        <span class="tpill" *ngFor="let t of p.tech">{{ t }}</span>
+      </div>
+
+      <div class="proj-links">
+        <a [href]="p.github" target="_blank" class="plink">⌥ View on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="sec" id="experience">
+  <div class="sec-hd reveal">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-txt">Career</span>
+    </div>
+    <h2 class="sec-title">Work Experience</h2>
+  </div>
+
+  <div class="timeline">
+    <div
+      class="tl-item reveal"
+      *ngFor="let exp of experiences; let i = index"
+      [style.transition-delay]="getRevealDelay(i, 0.1)"
+    >
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-hd">
+          <div>
+            <div class="tl-role">{{ exp.role }}</div>
+            <div class="tl-co">{{ exp.company }}</div>
+          </div>
+          <span class="tl-date">{{ exp.date }}</span>
+        </div>
+        <ul class="tl-pts">
+          <li *ngFor="let pt of exp.points">{{ pt }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+<section class="sec" id="education">
+  <div class="sec-hd reveal">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-txt">Academic Background</span>
+    </div>
+    <h2 class="sec-title">Education</h2>
+  </div>
+
+  <div class="edu-grid">
+    <div
+      class="edu-card reveal"
+      *ngFor="let edu of educations; let i = index"
+      [style.transition-delay]="getRevealDelay(i, 0.08)"
+    >
+      <div class="edu-ico">{{ edu.icon }}</div>
+      <div class="edu-deg">{{ edu.degree }}</div>
+      <div class="edu-sch">{{ edu.school }}</div>
+      <div class="edu-meta">
+        <span class="edu-cgpa">CGPA {{ edu.cgpa }}</span>
+        <span class="edu-yr">{{ edu.year }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="sec">
+  <div class="two-col">
+    <!-- Certifications -->
+    <div>
+      <div class="sec-hd reveal">
+        <div class="sec-eyebrow">
+          <div class="sec-eyebrow-line"></div>
+          <span class="sec-eyebrow-txt">Credentials</span>
+        </div>
+        <h2 class="sec-title">Certifications</h2>
+      </div>
+      <div class="cert-list">
+        <div
+          class="cert-card reveal"
+          *ngFor="let cert of certifications; let i = index"
+          [style.transition-delay]="getRevealDelay(i, 0.08)"
+        >
+          <div class="cert-ico">{{ cert.icon }}</div>
+          <div>
+            <div class="cert-name">{{ cert.name }}</div>
+            <div class="cert-issuer">{{ cert.issuer }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-hd reveal">
+        <div class="sec-eyebrow">
+          <div class="sec-eyebrow-line"></div>
+          <span class="sec-eyebrow-txt">Character</span>
+        </div>
+        <h2 class="sec-title">Personal Strengths</h2>
+      </div>
+      <div class="str-list">
+        <div
+          class="str-item reveal"
+          *ngFor="let s of strengths; let i = index"
+          [style.transition-delay]="getRevealDelay(i, 0.05)"
+        >
+          <div class="str-num">{{ s.num }}</div>
+          {{ s.label }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="sec" id="websites">
+  <div class="sec-hd reveal">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-txt">Live Work</span>
+    </div>
+    <h2 class="sec-title">My Websites</h2>
+  </div>
+
+  <div class="web-grid">
+    <div
+      class="web-card reveal"
+      *ngFor="let site of websites; let i = index"
+      [style.transition-delay]="getRevealDelay(i, 0.1)"
+    >
+      <div class="web-browser">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span class="bd bd-red"></span>
+            <span class="bd bd-yellow"></span>
+            <span class="bd bd-green"></span>
+          </div>
+          <div class="browser-url">
+            <span class="url-lock">🔒</span>
+            <span class="url-text">{{ site.url }}</span>
+          </div>
+          <a [href]="site.url" target="_blank" class="browser-open" title="Open site">↗</a>
+        </div>
+        <div class="browser-preview">
+          <iframe
+            [src]="site.safeUrl"
+            [title]="site.name"
+            loading="lazy"
+            scrolling="no"
+            frameborder="0"
+          >
+          </iframe>
+          <div class="preview-overlay">
+            <a [href]="site.url" target="_blank" class="preview-visit"> Visit Site ↗ </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="web-info">
+        <div class="web-top">
+          <div class="web-icon">{{ site.icon }}</div>
+          <span class="web-badge">{{ site.badge }}</span>
+        </div>
+        <div class="web-name">{{ site.name }}</div>
+        <p class="web-desc">{{ site.description }}</p>
+        <div class="web-tags">
+          <span class="wtag" *ngFor="let tag of site.tags">{{ tag }}</span>
+        </div>
+        <div class="web-actions">
+          <a [href]="site.url" target="_blank" class="btn-visit"> 🌐 Visit Website ↗ </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-wrap" id="contact">
+  <div class="cta-box reveal">
+    <div class="cta-glow"></div>
+    <div>
+      <h2 class="cta-headline">Let's Build Something<br />Remarkable Together</h2>
+      <p class="cta-sub">
+        Open to full-time roles, internships, and freelance projects. I bring dedication, curiosity,
+        and clean code to every opportunity.
+      </p>
+      <div class="contact-grid">
+        <a
+          *ngFor="let link of ciLinks"
+          [href]="link.href"
+          [target]="link.href.startsWith('http') ? '_blank' : '_self'"
+          class="ci"
+        >
+          <span class="ci-ico">{{ link.icon }}</span>
+          <span class="ci-txt">{{ link.text }}</span>
+        </a>
+      </div>
+    </div>
+    <div class="cta-right">
+      <div class="avail-badge"><span class="avail-dot"></span>Available Now</div>
+      <a href="mailto:saitejapolu99@gmail.com" class="btn-gold send-btn">Send a Message →</a>
+      <a href="https://www.linkedin.com/in/saiteja-polu" target="_blank" class="btn-ghost"
+        >View LinkedIn</a
+      >
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-copy">© 2025 Saiteja Polu — All rights reserved.</span>
+  <div class="footer-links">
+    <a href="mailto:saitejapolu99@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/saiteja-polu" target="_blank">LinkedIn</a>
+    <a href="https://github.com/saitejapolu" target="_blank">GitHub</a>
+  </div>
+</footer>
