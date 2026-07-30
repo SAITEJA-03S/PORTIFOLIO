@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Component, inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 interface Stat {
@@ -273,6 +273,7 @@ export class Portifolio implements OnInit, AfterViewInit, OnDestroy {
 
   activeSection = '';
 
+  private platformId = inject(PLATFORM_ID);
   private revealObserver!: IntersectionObserver;
   private navObserver!: IntersectionObserver;
 
@@ -287,8 +288,10 @@ export class Portifolio implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.initReveal();
-    this.initNavHighlight();
+    if (isPlatformBrowser(this.platformId)) {
+      this.initReveal();
+      this.initNavHighlight();
+    }
   }
 
   ngOnDestroy(): void {
